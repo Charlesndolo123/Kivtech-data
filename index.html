@@ -1325,35 +1325,85 @@
       .hero-visual .offer-card { padding:18px; }
     }
 
+    
+    /* Simple two-tier sticky navigation: brand above, four clear links below. */
+    .header { position:sticky; top:0; z-index:1500; }
+    .header .nav {
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:0;
+      padding:10px 0 0;
+    }
+    .header .brand-home { justify-content:center; }
+    .header .nav .logo { display:block; width:170px; max-width:48vw; }
+    .header .nav-links {
+      position:static;
+      display:flex !important;
+      width:100%;
+      justify-content:center;
+      align-items:stretch;
+      gap:0;
+      margin:8px 0 0;
+      padding:0;
+      border-top:1px solid #edf1f2;
+      background:transparent;
+      box-shadow:none;
+      overflow:visible;
+      white-space:nowrap;
+      font-size:13px;
+    }
+    .header .nav-links > a {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      flex:1 1 0;
+      min-width:0;
+      padding:13px 8px 14px;
+      border:0;
+      border-radius:0;
+      color:#173b52;
+      font-weight:800;
+      text-align:center;
+    }
+    .header .nav-links > a.active:after { bottom:0; left:22%; right:22%; }
+    .header .nav-links > a:hover { color:#078365; background:#f5faf8; }
+    .header .nav-links .nav-help {
+      margin:0;
+      padding:13px 8px 14px;
+      border-radius:0;
+      background:transparent;
+      color:#087b5b;
+      font-weight:850;
+    }
+    .header .nav-links .nav-help:hover { background:#f5faf8; color:#05664c; }
+    .header .menu-btn { display:none !important; }
+    @media(max-width:520px) {
+      .header .nav { padding-top:7px; }
+      .header .nav .logo { width:145px; }
+      .header .nav-links { margin-top:6px; font-size:12px; }
+      .header .nav-links > a { padding:12px 3px 13px; }
+    }
+    @media(max-width:360px) {
+      .header .nav-links { font-size:11px; }
+      .header .nav-links > a { padding-left:2px; padding-right:2px; }
+    }
   </style>
 </head>
 
 <body>
   <header class="header">
     <div class="container nav">
-      <a class="brand-home" href="/" aria-label="KivTech Data Solutions home">
+      <a class="brand-home" href="#home" aria-label="KivTech Data Solutions home">
         <img src="kivtech-logo-transparent.png" alt="KivTech Data Solutions" class="logo">
       </a>
-      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
-        <a href="/" class="active">Home</a>
-        <a href="#offer-catalogue" data-category-link="minutes">Minutes</a>
-        <a href="#offer-catalogue" data-category-link="sms">SMS</a>
-        <a href="#offer-catalogue" data-category-link="data">Data Bundles</a>
-        <a href="#offer-catalogue" data-category-link="flex">Flex Bundles</a>
-        <details class="nav-dropdown">
-          <summary>Blog <span aria-hidden="true">⌄</span></summary>
-          <div class="blog-menu">
-            <a href="/blog/">All articles</a>
-            <a href="/blog/category/data-bundles/">Data Bundles &amp; Offers</a>
-            <a href="/blog/category/technology/">Technology</a>
-            <a href="/blog/category/latest-gadgets/">Latest Gadgets</a>
-            <a href="/blog/category/smartphones/">Smartphones</a>
-            <a href="/blog/category/kenya-guides/">Kenya Guides</a>
-            <a href="/blog/category/mobile-guides/">Mobile Guides &amp; Explainers</a>
-          </div>
-        </details>
-        <a class="nav-help" href="tel:+254715024923"><span aria-hidden="true">☎</span> Help: 0715 024 923</a>
+        <a href="#home" class="active">Home</a>
+        <a href="#offer-catalogue">All Offers</a>
+        <a href="/blog/">Blogs</a>
+        <a class="nav-help" href="tel:+254715024923">Support</a>
       </nav>
     </div>
   </header>
