@@ -1037,6 +1037,96 @@
       .hero-image{aspect-ratio:15/10}
     }
 
+
+    /* Final responsive hero layout: keep mobile order consistent with the approved mockup. */
+    @media (max-width: 767px) {
+      .hero-inner {
+        width: min(92%, var(--max));
+        min-height: 0;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
+        gap: 20px;
+        padding: 28px 0 30px;
+        text-align: center;
+      }
+      .hero-inner > div:first-child {
+        min-width: 0;
+        text-align: center;
+      }
+      .hero .eyebrow {
+        display: inline-flex;
+        margin: 0 auto 13px;
+        font-size: 10px;
+      }
+      .hero h1 {
+        max-width: 390px;
+        margin: 0 auto 12px;
+        font-size: clamp(32px, 8.8vw, 43px);
+        line-height: 1.05;
+        letter-spacing: -1.3px;
+      }
+      .hero p {
+        max-width: 390px;
+        margin: 0 auto 16px;
+        font-size: 13px;
+        line-height: 1.55;
+      }
+      .hero-actions {
+        display: flex;
+        justify-content: center;
+        width: 100%;
+      }
+      .hero-trust {
+        display: flex;
+        justify-content: center;
+        gap: 7px 13px;
+        margin-top: 14px;
+        font-size: 10px;
+      }
+      .hero-visual {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        width: 100%;
+        min-width: 0;
+        padding: 0;
+        margin: 0;
+      }
+      .hero-image {
+        display: block;
+        width: 100%;
+        height: auto;
+        aspect-ratio: 16 / 10;
+        object-fit: cover;
+        object-position: center 42%;
+        border-radius: 18px;
+      }
+      .hero-visual .offer-card {
+        position: relative;
+        inset: auto;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 14px 0 0;
+        padding: 17px 18px;
+        border-radius: 17px;
+        text-align: center;
+      }
+      .hero-visual .offer-card h2 { font-size: 35px; }
+      .hero-visual .offer-price { font-size: 34px; }
+      .hero-visual .spotlight-topline { justify-content: center; margin-bottom: 8px; }
+      .hero-visual .spotlight-meta { margin: 4px 0 8px; }
+      .hero-visual .spotlight-buy { min-height: 43px; }
+      .hero { overflow: hidden; }
+      .trust-wrap { margin-top: -8px; }
+    }
+    @media (max-width: 380px) {
+      .hero-inner { width: 94%; padding-top: 24px; gap: 17px; }
+      .hero h1 { font-size: 32px; }
+      .hero-trust { gap: 6px 9px; font-size: 9px; }
+    }
+
   </style>
 </head>
 
