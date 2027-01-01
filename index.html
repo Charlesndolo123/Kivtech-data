@@ -1095,6 +1095,7 @@
           <button class="offer-tab" type="button" data-filter="all" aria-pressed="true">All Offers</button>
           <button class="offer-tab" type="button" data-filter="data" aria-pressed="false">Data Bundles</button>
           <button class="offer-tab" type="button" data-filter="minutes" aria-pressed="false">Minutes</button>
+          <button class="offer-tab" type="button" data-filter="flex" aria-pressed="false">Flex Bundles</button>
           <button class="offer-tab" type="button" data-filter="sms" aria-pressed="false">SMS</button>
           <button class="offer-tab" type="button" data-filter="tunukiwa" aria-pressed="false">Tunukiwa</button>
           <button class="offer-tab" type="button" data-filter="monthly" aria-pressed="false">Monthly</button>
@@ -1158,10 +1159,10 @@
       <h2 id="purchaseTitle">Please follow these steps to buy this offer</h2>
       <p class="modal-intro" id="purchaseIntro">Pay the exact price for your selected offer to the KivTech automated M-PESA Buy Goods Till. Your offer is dispensed automatically after successful payment.</p>
       <div class="selected-offer"><div><small>YOUR SELECTED OFFER</small><strong id="modalOfferName">Offer</strong></div><div class="selected-price" id="modalOfferPrice">KSh 0</div></div>
-      <div class="modal-till"><div><small>BUY GOODS TILL NUMBER</small><strong>5797885</strong></div><div class="modal-copy-actions"><button type="button" id="modalCopyTill">▣ Copy Till</button><button type="button" class="secondary" id="modalCopyAmount">Copy Amount</button></div></div>
+      <div class="modal-till"><div><small>BUY GOODS TILL NUMBER</small><strong>579785</strong></div><div class="modal-copy-actions"><button type="button" id="modalCopyTill">▣ Copy Till</button><button type="button" class="secondary" id="modalCopyAmount">Copy Amount</button></div></div>
       <ol class="modal-steps">
         <li><span class="num">1</span><span><strong>Select your offer</strong><br>Choose the package you want from the catalogue.</span></li>
-        <li><span class="num">2</span><span><strong>Pay the exact amount</strong><br>Pay <b id="modalAmountText">the selected offer price</b> to automated Till Number <strong>5797885</strong> using M-PESA Buy Goods.</span></li>
+        <li><span class="num">2</span><span><strong>Pay the exact amount</strong><br>Pay <b id="modalAmountText">the selected offer price</b> to automated Till Number <strong>579785</strong> using M-PESA Buy Goods.</span></li>
         <li><span class="num">3</span><span><strong>Receive your offer automatically</strong><br>Our 24/7 system dispenses the selected package after successful payment. Confirmation messages follow from KivTech and Safaricom.</span></li>
       </ol>
       <div class="modal-warning">Please note that Safaricom confirmation messages may sometimes be delayed. Always dial *544*44# to check your offer balance. Never share your M-PESA PIN with anyone.</div>
@@ -1232,9 +1233,11 @@
       {category:"monthly", title:"7 GB", price:495, validity:"30 days"},
       {category:"monthly", title:"21 GB", price:990, validity:"30 days"},
       {category:"monthly", title:"8 GB + 400 mins", price:999, validity:"30 days"},
-      {category:"data", title:"1 GB", price:55, validity:"Until midnight"}
+      {category:"data", title:"1 GB", price:55, validity:"Until midnight"},
+      {category:"flex", title:"350 Flex Units", price:21, validity:"3 hours", detail:"Shared units for eligible calls, data or SMS"},
+      {category:"flex", title:"350 Flex Units", price:51, validity:"Until midnight", detail:"Shared units for eligible calls, data or SMS"}
     ];
-    const categoryNames = {data:"Data Bundles",minutes:"Mins",sms:"SMS",tunukiwa:"Tunukiwa",monthly:"Monthly Deals"};
+    const categoryNames = {data:"Data Bundles",minutes:"Mins",sms:"SMS",tunukiwa:"Tunukiwa",monthly:"Monthly Deals",flex:"Flex Bundles"};
     const offerGrid = document.getElementById("offerGrid");
     const catalogueIntro = document.getElementById("catalogueIntro");
     let activeFilter = "all";
@@ -1300,14 +1303,14 @@
           <span class="package-category">${categoryNames[offer.category]}</span>
           <h3>${offer.title}</h3>
           <div class="package-price">KSh ${offer.price.toLocaleString("en-KE")}</div>
-          <p class="package-validity">Validity: ${offer.validity}</p>
+          <p class="package-validity">Validity: ${offer.validity}${offer.detail ? `<br>${offer.detail}` : ""}</p>
           <div class="buy-guide">
             <button class="btn btn-primary buy-now-button" type="button" data-buy-offer="${offers.indexOf(offer)}"><span class="buy-now-main"><span class="buy-now-bolt" aria-hidden="true">⚡</span><span class="buy-now-text">BUY NOW</span></span><span class="buy-now-caption">Fast, instant offer purchase</span></button>
           </div>
         </article>`).join("");
       catalogueIntro.textContent = query
         ? `Search results for “${query}”. Select an offer and follow the M-PESA instructions.`
-        : filter === "all" ? "Browse all published packages, then follow the M-PESA steps below." : `Showing ${categoryNames[filter]} offers. Select an offer and pay the exact amount through M-PESA.`;
+        : filter === "all" ? "Browse all published packages, then follow the M-PESA steps below." : filter === "flex" ? "Choose your 350 Flex Units package. The units are a shared balance for eligible voice, data and SMS use—not 350 minutes." : `Showing ${categoryNames[filter]} offers. Select an offer and pay the exact amount through M-PESA.`;
       if(catalogueCount) catalogueCount.textContent = `${visible.length} ${visible.length === 1 ? "offer" : "offers"} found`;
       if(!visible.length) offerGrid.innerHTML = '<p class="catalogue-intro">No matching offers found. Try another search or category.</p>';
       document.querySelectorAll(".offer-tab").forEach(button => button.setAttribute("aria-pressed", String(button.dataset.filter === filter)));
@@ -1345,8 +1348,8 @@
     purchaseModal.addEventListener("click",event=>{if(event.target===purchaseModal)closeModal()});
     document.addEventListener("keydown",event=>{if(event.key==="Escape"&&purchaseModal.classList.contains("open"))closeModal()});
     document.getElementById("modalCopyTill").addEventListener("click",async()=>{
-      try{await navigator.clipboard.writeText("5797885");showToast("Till number copied!")}
-      catch{showToast("Till Number: 5797885")}
+      try{await navigator.clipboard.writeText("579785");showToast("Till number copied!")}
+      catch{showToast("Till Number: 579785")}
     });
     document.getElementById("modalCopyAmount").addEventListener("click",async()=>{
       if(!selectedOffer)return;
