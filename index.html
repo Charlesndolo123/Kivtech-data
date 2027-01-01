@@ -1000,6 +1000,43 @@
       .hero-visual .offer-price{font-size:36px}
     }
 
+    
+    /* Mobile homepage composition aligned with the approved KivTech concept */
+    @media(max-width:620px){
+      .header .nav{min-height:66px;gap:12px}
+      .header .logo{width:148px;max-width:calc(100vw - 112px)}
+      .hero{background:
+        radial-gradient(ellipse at 90% 12%,rgba(36,201,151,.27),transparent 34%),
+        linear-gradient(145deg,#062b3f 0%,#073e4b 58%,#087b61 100%)}
+      .hero-inner{width:min(92%,var(--max));padding:30px 0 27px;gap:18px;text-align:center}
+      .hero-inner>div:first-child{align-items:center}
+      .hero .eyebrow{font-size:10px;padding:7px 11px;margin-bottom:13px}
+      .hero h1{max-width:390px;font-size:clamp(34px,9.5vw,43px);line-height:1.04;letter-spacing:-1.5px;margin-bottom:12px}
+      .hero p{max-width:390px;font-size:13px;line-height:1.55;margin:0 auto 16px}
+      .hero-actions{justify-content:center;width:100%}
+      .hero-actions .btn{min-height:45px;padding:0 22px;font-size:13px;border-radius:12px}
+      .hero-trust{justify-content:center;gap:7px 13px;margin-top:15px;font-size:10px}
+      .hero-visual{width:100%;padding:0;margin:0}
+      .hero-image{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:center 42%;border-radius:19px;border:2px solid rgba(255,255,255,.55);box-shadow:0 15px 35px rgba(0,0,0,.2)}
+      .hero-visual .offer-card{position:relative;right:auto;bottom:auto;width:100%;max-width:none;margin:13px 0 0;padding:16px 18px;border-radius:17px;text-align:center}
+      .hero-visual .offer-card h2{font-size:35px}
+      .hero-visual .offer-price{font-size:34px}
+      .hero-visual .spotlight-topline{justify-content:center;margin-bottom:8px}
+      .hero-visual .offer-label{margin-bottom:0}
+      .hero-visual .spotlight-meta{margin:4px 0 8px}
+      .hero-visual .spotlight-buy{min-height:42px}
+      .trust-wrap{margin-top:-10px}
+      #offer-catalogue{scroll-margin-top:76px}
+      #offer-catalogue .section-head{text-align:center}
+      #offer-catalogue .section-head h2{font-size:27px}
+    }
+    @media(max-width:380px){
+      .hero-inner{width:94%;padding-top:24px}
+      .hero h1{font-size:34px}
+      .hero-trust{gap:6px 9px;font-size:9px}
+      .hero-image{aspect-ratio:15/10}
+    }
+
   </style>
 </head>
 
@@ -1052,8 +1089,7 @@
           <p>Explore our available data, minutes and SMS offers. Select what you need, make your payment and enjoy instant automated delivery, 24/7.</p>
 
           <div class="hero-actions">
-            <a class="btn btn-primary hero-explore-btn" href="#offer-catalogue">Explore Offers <span class="hero-explore-arrow" aria-hidden="true">↓</span></a>
-            <a class="btn btn-outline" href="#offer-catalogue">Explore Offers</a>
+            <a class="btn btn-primary hero-explore-btn" href="#offer-catalogue">Browse Offers <span class="hero-explore-arrow" aria-hidden="true">↓</span></a>
           </div>
 
           <div class="hero-trust">
