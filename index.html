@@ -1127,36 +1127,233 @@
       .hero-trust { gap: 6px 9px; font-size: 9px; }
     }
 
+
+    /* KivTech navigation and page composition refresh */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 1200;
+      background: rgba(255,255,255,.97);
+      border-bottom: 1px solid #e5edf2;
+      box-shadow: 0 5px 22px rgba(7,39,58,.07);
+      backdrop-filter: blur(14px);
+    }
+    .nav {
+      min-height: 76px;
+      gap: 22px;
+    }
+    .brand-home { display:flex; flex:0 0 auto; align-items:center; }
+    .nav .logo { width:176px; max-width:100%; }
+    .nav-links {
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:clamp(12px,1.55vw,24px);
+      margin-left:auto;
+      font-size:13px;
+      font-weight:750;
+      color:#173b52;
+      white-space:nowrap;
+    }
+    .nav-links > a { padding:27px 0; }
+    .nav-links > a.active:after { bottom:17px; }
+    .nav-links > a:hover, .nav-dropdown summary:hover { color:#078365; }
+    .nav-dropdown { position:relative; }
+    .nav-dropdown summary {
+      display:flex;
+      align-items:center;
+      gap:6px;
+      padding:27px 0;
+      cursor:pointer;
+      list-style:none;
+      font-weight:750;
+    }
+    .nav-dropdown summary::-webkit-details-marker { display:none; }
+    .nav-dropdown summary span { font-size:17px; line-height:1; }
+    .blog-menu {
+      position:absolute;
+      top:calc(100% - 8px);
+      left:-18px;
+      display:none;
+      min-width:245px;
+      padding:9px;
+      background:#fff;
+      border:1px solid #e4edf1;
+      border-radius:14px;
+      box-shadow:0 18px 45px rgba(4,35,50,.16);
+      white-space:normal;
+    }
+    .nav-dropdown[open] .blog-menu { display:grid; }
+    .blog-menu a {
+      display:block;
+      padding:10px 12px;
+      border-radius:8px;
+      color:#24465a;
+      font-size:13px;
+      line-height:1.35;
+    }
+    .blog-menu a:hover { background:#eff8f5; color:#087b5b; }
+    .nav-links .nav-help {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      gap:7px;
+      padding:11px 14px;
+      border-radius:11px;
+      background:#087b5b;
+      color:#fff;
+      font-weight:850;
+    }
+    .nav-links .nav-help:hover { background:#05664c; color:#fff; }
+    .nav-links .nav-help:after { display:none; }
+    .mobile-shortcuts { display:none !important; }
+
+    /* Text-led hero: no stock-style banner image. */
+    .hero { overflow:hidden; }
+    .hero-inner {
+      min-height:0;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      gap:28px;
+      padding:clamp(48px,6vw,78px) 0 58px;
+      text-align:center;
+    }
+    .hero-inner > div:first-child {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      width:100%;
+    }
+    .hero .eyebrow { margin-left:auto; margin-right:auto; }
+    .hero h1 {
+      max-width:850px;
+      margin-left:auto;
+      margin-right:auto;
+      font-size:clamp(38px,5.2vw,64px);
+      line-height:1.06;
+      letter-spacing:-2px;
+    }
+    .hero p {
+      max-width:720px;
+      margin:16px auto 20px;
+      font-size:clamp(15px,1.45vw,18px);
+      line-height:1.7;
+    }
+    .hero-actions, .hero-trust { justify-content:center; }
+    .hero-visual {
+      width:min(100%,440px);
+      padding:0;
+      margin:0 auto;
+    }
+    .hero-visual .offer-card {
+      position:relative;
+      inset:auto;
+      width:100%;
+      max-width:none;
+      margin:0;
+      text-align:center;
+      border-radius:22px;
+    }
+    .hero-visual .spotlight-topline { justify-content:center; }
+    .hero-visual .spotlight-buy { margin-left:auto; margin-right:auto; }
+    .hero-visual .spotlight-controls { justify-content:space-between; }
+
+    @media (max-width: 1050px) {
+      .nav { min-height:70px; }
+      .nav .logo { width:155px; }
+      .nav-links { gap:12px; font-size:12px; }
+      .nav-links .nav-help { padding:10px 11px; }
+    }
+    @media (max-width: 900px) {
+      .nav { min-height:68px; }
+      .menu-btn { display:block; flex:0 0 44px; }
+      .nav-links {
+        display:none;
+        position:absolute;
+        top:100%;
+        left:0;
+        right:0;
+        max-height:calc(100vh - 68px);
+        overflow-y:auto;
+        padding:12px 5% 20px;
+        margin:0;
+        background:#fff;
+        border-top:1px solid #edf1f3;
+        box-shadow:0 18px 30px rgba(4,35,50,.13);
+        flex-direction:column;
+        align-items:stretch;
+        gap:0;
+        white-space:normal;
+        font-size:14px;
+      }
+      .nav-links.open { display:flex; }
+      .nav-links > a, .nav-dropdown summary {
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:13px 5px;
+        border-bottom:1px solid #f0f3f4;
+      }
+      .nav-links > a.active:after { display:none; }
+      .nav-dropdown { width:100%; }
+      .blog-menu {
+        position:static;
+        min-width:0;
+        margin:0 0 8px;
+        padding:5px 8px;
+        border:0;
+        border-left:3px solid #0b9870;
+        border-radius:0;
+        box-shadow:none;
+        background:#f7fbf9;
+      }
+      .blog-menu a { padding:10px 12px; }
+      .nav-links .nav-help { justify-content:center; margin-top:12px; padding:13px; }
+      .hero-inner { width:min(92%,var(--max)); padding:42px 0 44px; gap:24px; }
+      .hero h1 { font-size:clamp(35px,7vw,48px); letter-spacing:-1.4px; }
+      .hero p { font-size:15px; }
+      .hero-visual { width:min(100%,420px); }
+    }
+    @media (max-width: 520px) {
+      .nav { min-height:64px; }
+      .nav .logo { width:148px; }
+      .hero-inner { width:92%; padding:34px 0 38px; gap:20px; }
+      .hero h1 { font-size:clamp(33px,9vw,42px); line-height:1.08; }
+      .hero p { font-size:14px; line-height:1.6; }
+      .hero-visual .offer-card { padding:18px; }
+    }
+
   </style>
 </head>
 
 <body>
   <header class="header">
     <div class="container nav">
-      <a href="/" aria-label="Kivtech Data Solutions home">
-        <img src="kivtech-logo-transparent.png" alt="Kivtech Data Solutions" class="logo">
+      <a class="brand-home" href="/" aria-label="KivTech Data Solutions home">
+        <img src="kivtech-logo-transparent.png" alt="KivTech Data Solutions" class="logo">
       </a>
-
-      <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">☰</button>
-
-      <nav class="nav-links" id="navLinks">
+      <button class="menu-btn" id="menuBtn" aria-label="Open navigation menu" aria-expanded="false">☰</button>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <a href="/" class="active">Home</a>
-        <a href="#data-offers" data-category-link="data">Data Bundles</a>
-        <a href="#tunukiwa-offers" data-category-link="tunukiwa">Tunukiwa</a>
-        <a href="#monthly-offers" data-category-link="monthly">Monthly</a>
-        <a href="#minutes-offers" data-category-link="minutes">Minutes</a>
-        <a href="#sms-offers" data-category-link="sms">SMS</a>
-        <a href="#offer-catalogue">Explore Offers</a>
-        <a href="#faqs">FAQs</a>
-        <a href="/blog/">Blogs</a>
-            <a href="/about.html">About Us</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms of Use</a>
-            <a href="/refund-policy.html">Refund &amp; Cancellation</a>
-            <a href="tel:+254715024923">Contact Us</a>
-            <a href="/about.html">About</a>
-            <a href="/privacy.html">Privacy Policy</a>
-            <a href="/terms.html">Terms</a>
+        <a href="#offer-catalogue" data-category-link="minutes">Minutes</a>
+        <a href="#offer-catalogue" data-category-link="sms">SMS</a>
+        <a href="#offer-catalogue" data-category-link="data">Data Bundles</a>
+        <a href="#offer-catalogue" data-category-link="flex">Flex Bundles</a>
+        <details class="nav-dropdown">
+          <summary>Blog <span aria-hidden="true">⌄</span></summary>
+          <div class="blog-menu">
+            <a href="/blog/">All articles</a>
+            <a href="/blog/category/data-bundles/">Data Bundles &amp; Offers</a>
+            <a href="/blog/category/technology/">Technology</a>
+            <a href="/blog/category/latest-gadgets/">Latest Gadgets</a>
+            <a href="/blog/category/smartphones/">Smartphones</a>
+            <a href="/blog/category/kenya-guides/">Kenya Guides</a>
+            <a href="/blog/category/mobile-guides/">Mobile Guides &amp; Explainers</a>
+          </div>
+        </details>
+        <a class="nav-help" href="tel:+254715024923"><span aria-hidden="true">☎</span> Help: 0715 024 923</a>
       </nav>
     </div>
   </header>
@@ -1191,7 +1388,7 @@
         </div>
 
         <div class="hero-visual">
-          <img class="hero-image" src="/public/images/kivtech-home-hero.webp" alt="A customer using a smartphone to stay connected with KivTech Data Solutions" width="1200" height="750" fetchpriority="high" decoding="async">
+          <!-- Hero photograph removed: the featured offer remains as the visual focus. -->
           <div class="offer-card offer-spotlight" aria-label="Rotating featured offers">
           <div class="spotlight-topline">
             <span class="offer-label">TODAY'S SPECIAL OFFER</span>
