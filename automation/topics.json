@@ -94,6 +94,94 @@
       "category": "Technology & Digital Life",
       "category_path": "technology",
       "angle": "Explain sync, cloud backups, app refresh, updates, notifications and user controls in plain language."
+    },
+    {
+      "slug": "how-to-become-bingwa-sokoni-agent-kenya",
+      "title": "How to Become a Bingwa Sokoni Agent in Kenya: Eligibility and First Steps",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "A beginner's guide to the possible routes into Bingwa Sokoni, what prospective agents should establish before applying, and how to verify current eligibility. Distinguish Safaricom agent access from third-party reseller arrangements; do not promise approval.",
+      "status": "queued"
+    },
+    {
+      "slug": "bingwa-sokoni-registration-activation-explained",
+      "title": "Bingwa Sokoni Registration and Activation: What to Prepare and What to Expect",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "Explain the difference between registration, activation and third-party account setup. Verify the current official access route and menu wording before publishing; never invent steps or request PINs/OTPs.",
+      "status": "queued"
+    },
+    {
+      "slug": "bingwa-sokoni-till-whitelisting-explained",
+      "title": "Bingwa Sokoni Till Whitelisting: What It Means and What to Do if Your Till Is Not Accepted",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "Explain the term as commonly used by agents, possible reasons a till may not be enabled, safe ways to seek clarification, and the fact that only the service provider can decide access. Do not promise timelines or approval.",
+      "status": "queued"
+    },
+    {
+      "slug": "bingwa-sokoni-till-number-vs-agent-number",
+      "title": "Bingwa Sokoni Till Number vs Agent Number: Understanding the Difference",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "Clarify merchant/till identifiers and agent numbers in plain language. Verify exact current registration requirements; avoid assuming all users have the same merchant setup.",
+      "status": "queued"
+    },
+    {
+      "slug": "bingwa-sokoni-agent-commission-costs-profit",
+      "title": "Bingwa Sokoni Agent Commission, Costs and Profit: What New Agents Should Understand",
+      "category": "Technology & Digital Life",
+      "category_path": "technology",
+      "angle": "Explain gross commission, operating costs, net profit, transaction records and questions to ask before joining a reseller arrangement. Do not state unverified commission rates, payout schedules or guaranteed earnings.",
+      "status": "queued"
+    },
+    {
+      "slug": "starting-bingwa-sokoni-business-kenya",
+      "title": "Starting a Bingwa Sokoni Business in Kenya: A Practical Beginner's Checklist",
+      "category": "Technology & Digital Life",
+      "category_path": "technology",
+      "angle": "Cover customer demand, legitimate access, payment handling, records, support, fulfilment and basic operating costs. Separate official service access from independent tools and reseller platforms.",
+      "status": "queued"
+    },
+    {
+      "slug": "selling-bingwa-sokoni-offers-whatsapp",
+      "title": "How to Market Bingwa Sokoni Offers on WhatsApp and Social Media",
+      "category": "Technology & Digital Life",
+      "category_path": "technology",
+      "angle": "Give practical, ethical marketing guidance for WhatsApp Status, groups and social channels. Emphasise accurate offer details, consent, no spam, clear payment instructions and customer support.",
+      "status": "queued"
+    },
+    {
+      "slug": "building-trust-bingwa-sokoni-agent",
+      "title": "How Bingwa Sokoni Agents Can Build Customer Trust and Encourage Repeat Sales",
+      "category": "Technology & Digital Life",
+      "category_path": "technology",
+      "angle": "Explain transparent pricing, confirming recipient numbers, clear validity information, payment records, handling delays and honest after-sales support. Avoid unsupported guarantees.",
+      "status": "queued"
+    },
+    {
+      "slug": "common-bingwa-sokoni-agent-problems-solutions",
+      "title": "Common Bingwa Sokoni Agent Problems and How to Troubleshoot Them",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "Cover access rejection, incorrect identifiers, delayed confirmations, failed or pending transactions and customer disputes. Separate verified official remedies from agent-reported workarounds.",
+      "status": "queued"
+    },
+    {
+      "slug": "bingwa-sokoni-agent-mistakes-to-avoid",
+      "title": "10 Mistakes New Bingwa Sokoni Agents Should Avoid",
+      "category": "Technology & Digital Life",
+      "category_path": "technology",
+      "angle": "Address unverified recruiters and fees, sharing PINs/OTPs, unclear ownership, unrealistic income expectations, poor records, inaccurate advertising and weak customer support.",
+      "status": "queued"
+    },
+    {
+      "slug": "joining-bingwa-sokoni-through-reseller-vs-own-till",
+      "title": "Joining Bingwa Sokoni Through a Reseller vs Using Your Own Merchant Till",
+      "category": "Mobile Guides & Explainers",
+      "category_path": "mobile-guides",
+      "angle": "Compare control, responsibilities, costs, customer ownership and dependence on another operator. Explain that a reseller arrangement is not the same as direct merchant access.",
+      "status": "queued"
     }
   ]
 }
