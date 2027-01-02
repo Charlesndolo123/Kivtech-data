@@ -101,7 +101,8 @@
       "category": "Mobile Guides & Explainers",
       "category_path": "mobile-guides",
       "angle": "A beginner's guide to the possible routes into Bingwa Sokoni, what prospective agents should establish before applying, and how to verify current eligibility. Distinguish Safaricom agent access from third-party reseller arrangements; do not promise approval.",
-      "status": "queued"
+      "status": "drafted_for_review",
+      "draft_path": "blog/how-to-become-bingwa-sokoni-agent-kenya/index.html"
     },
     {
       "slug": "bingwa-sokoni-registration-activation-explained",
