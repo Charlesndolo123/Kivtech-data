@@ -884,6 +884,84 @@
       *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     }
 
+    /* Accessibility and mobile usability refinements */
+    :focus-visible{outline:3px solid #0a9a70;outline-offset:3px;border-radius:5px}
+    .header .nav{
+      min-height:0;
+      padding:9px 0 0;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      gap:0;
+    }
+    .brand-home{display:flex;justify-content:center;align-items:center;padding:2px 12px 5px}
+    .header .nav-links{
+      display:flex;
+      position:static;
+      width:100%;
+      justify-content:center;
+      align-items:center;
+      flex-direction:row;
+      gap:clamp(18px,3vw,34px);
+      padding:0;
+      margin:0;
+      background:transparent;
+      border:0;
+      box-shadow:none;
+      font-size:14px;
+    }
+    .header .nav-links a{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:10px 5px;
+      white-space:nowrap;
+    }
+    .header .nav-links a.active:after{bottom:4px}
+    @media(max-width:900px){
+      .header .nav{min-height:0;padding-top:7px;gap:0}
+      .header .nav-links{
+        display:flex;
+        position:static;
+        width:100%;
+        justify-content:space-between;
+        align-items:center;
+        flex-direction:row;
+        gap:2px;
+        padding:0;
+        margin:0;
+        background:transparent;
+        border:0;
+        box-shadow:none;
+        font-size:13px;
+      }
+      .header .nav-links a{
+        flex:1 1 0;
+        min-width:0;
+        min-height:46px;
+        padding:10px 2px;
+        text-align:center;
+        font-size:12px;
+      }
+      .header .nav-links a.active:after{bottom:3px;left:12%;right:12%}
+      .menu-btn{display:none!important}
+      .offer-tab{min-height:44px}
+      .package .btn{min-height:44px;font-size:12px}
+      .package-category{font-size:10px}
+      .package-validity{font-size:12px}
+      .service h3{font-size:12px}
+      .spotlight-controls button{width:44px;height:44px}
+      .mobile-shortcuts a{min-height:52px;font-size:10px}
+      .mobile-shortcuts .shortcut-icon{width:35px;height:35px}
+    }
+    @media(max-width:360px){
+      .header .nav-links a{font-size:11px;padding-left:1px;padding-right:1px}
+      .header .nav-links{gap:0}
+      .package .btn{font-size:11px}
+    }
+
+
 
     .confirmation-form{margin-top:18px;padding:18px;background:#f5f8f6;border:1px solid #e2ebe6;border-radius:16px}
     .confirmation-form h3{font-size:17px;color:#062b3f;margin:0 0 5px}
@@ -1695,7 +1773,7 @@
     const menuBtn = document.getElementById("menuBtn");
     const navLinks = document.getElementById("navLinks");
 
-    menuBtn.addEventListener("click", () => {
+    menuBtn?.addEventListener("click", () => {
       const open = navLinks.classList.toggle("open");
       menuBtn.setAttribute("aria-expanded", open);
       menuBtn.textContent = open ? "×" : "☰";
@@ -1704,8 +1782,8 @@
     navLinks.querySelectorAll("a").forEach(link => {
       link.addEventListener("click", () => {
         navLinks.classList.remove("open");
-        menuBtn.setAttribute("aria-expanded", "false");
-        menuBtn.textContent = "☰";
+        menuBtn?.setAttribute("aria-expanded", "false");
+        if(menuBtn) menuBtn.textContent = "☰";
       });
     });
 
