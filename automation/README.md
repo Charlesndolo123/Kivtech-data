@@ -29,6 +29,13 @@ This folder contains the focused topic queue for KivTech's blog. The queue is a 
 - Do not show publication dates on article cards or article metadata. Use a subtle, small, italic grey image caption where an image needs a caption.
 - Do not publish thin, repetitive or unverified content just to meet the daily target.
 
+## Bingwa Sokoni coverage and accuracy
+
+- Treat Bingwa Sokoni as a core editorial pillar alongside practical mobile-data guides. Cover customer understanding, prospective agents and day-to-day agent operations.
+- Distinguish the Safaricom-controlled Bingwa Sokoni service from independent resellers, recruiters, software providers and third-party onboarding or support services.
+- Verify eligibility, registration routes, USSD menu wording, till requirements, whitelisting, fees, commissions and payout arrangements against current authoritative information before publication. If a detail cannot be verified, say so plainly or leave it out.
+- Never promise activation, guaranteed earnings, fixed commission rates or a fixed approval timeline. Never describe a third-party fee as a Safaricom fee without evidence, and never ask readers to share an M-PESA PIN or OTP.
+
 ## Important limitation
 
 A scheduled GitHub Action cannot call this ChatGPT conversation for free. This repository therefore intentionally contains no scheduled AI generator and no API secret requirement. ChatGPT drafting happens interactively; GitHub is used to store, review and deploy approved website changes.
