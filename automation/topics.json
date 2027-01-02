@@ -38,11 +38,13 @@
       "draft_path": "blog/choosing-data-bundle-for-online-classes-kenya/index.html"
     },
     {
-      "slug": "why-mobile-data-finishes-quickly-android-kenya",
-      "title": "Why Mobile Data Runs Out Quickly on Android and How to Find the Cause",
-      "category": "Mobile Guides & Explainers",
-      "category_path": "mobile-guides",
-      "angle": "Show users how to inspect per-app usage and manage autoplay, backups, updates and hotspot use."
+      "slug": "how-to-avoid-running-out-of-mobile-data-before-bundle-expires-kenya",
+      "title": "How to Avoid Running Out of Mobile Data Before Your Bundle Expires",
+      "category": "Data Bundles & Offers",
+      "category_path": "data-bundles",
+      "angle": "Help readers monitor app usage, control background activity and plan data consumption against bundle validity; avoid unsupported consumption rates.",
+      "status": "drafted_for_review",
+      "draft_path": "blog/how-to-avoid-running-out-of-mobile-data-before-bundle-expires-kenya/index.html"
     },
     {
       "slug": "flex-units-calls-sms-data-kenya-explained",
