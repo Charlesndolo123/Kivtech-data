@@ -27,7 +27,7 @@ def request_json(url, payload, headers):
     with urllib.request.urlopen(req, timeout=180) as response:
         return json.loads(response.read().decode())
 
-def generate(existing):
+def generate(existing, existing_slugs):
     prompt = f"""
 Create ONE original, substantial, practical editorial article for KivTech Data Solutions' Kenyan audience.
 Focus only on Bingwa Sokoni, mobile data bundles, mobile services, mobile internet use and practical Kenyan technology.
