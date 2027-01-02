@@ -36,7 +36,6 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
           OPENAI_MODEL: gpt-4.1-mini
-          GITHUB_OUTPUT: ${{ github.output }}
         run: python automation/generate_review_article.py
 
       - name: Create review branch and commit
