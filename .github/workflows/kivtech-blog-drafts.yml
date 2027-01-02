@@ -1,0 +1,88 @@
+name: KivTech reviewed blog drafts
+
+on:
+  schedule:
+    # 08:00, 13:00 and 18:00 East Africa Time (UTC+3)
+    - cron: "0 5 * * *"
+    - cron: "0 10 * * *"
+    - cron: "0 15 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: kivtech-blog-draft-${{ github.event.schedule || github.run_id }}
+  cancel-in-progress: false
+
+jobs:
+  prepare-review-draft:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out main
+        uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Generate article and update site files
+        id: article
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          OPENAI_MODEL: gpt-4.1-mini
+          GITHUB_OUTPUT: ${{ github.output }}
+        run: python automation/generate_review_article.py
+
+      - name: Create review branch and commit
+        id: branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTICLE_SLUG: ${{ steps.article.outputs.slug }}
+        run: |
+          BRANCH="content/review-${ARTICLE_SLUG}-${GITHUB_RUN_ID}"
+          git config user.name "KivTech Editorial Automation"
+          git config user.email "actions@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git add "blog/${ARTICLE_SLUG}" blog/index.html sitemap.xml
+          # Include the matching category page if it was changed.
+          git add blog/category
+          git commit -m "Prepare reviewed blog draft: ${ARTICLE_SLUG}"
+          git push origin "$BRANCH"
+          echo "name=$BRANCH" >> "$GITHUB_OUTPUT"
+
+      - name: Open approval pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: ${{ steps.branch.outputs.name }}
+          TITLE: ${{ steps.article.outputs.title }}
+          SLUG: ${{ steps.article.outputs.slug }}
+          CATEGORY: ${{ steps.article.outputs.category }}
+          NOTES: ${{ steps.article.outputs.notes }}
+        run: |
+          cat > /tmp/pr-body.md <<EOF
+          ## Editorial review required
+
+          **Article:** ${TITLE}
+          **Category:** ${CATEGORY}
+          **URL after merge:** https://www.kivtechdatasolutions.co.ke/blog/${SLUG}/
+
+          This pull request adds the article page, the latest-articles card, the category listing entry and the sitemap URL. It is not live until this pull request is reviewed and merged.
+
+          ### Human review checklist
+          - Verify every factual statement, instruction, code, price and eligibility claim.
+          - Confirm the article is genuinely useful, original and not repetitive.
+          - Check internal links, title, description, reading time and mobile layout.
+          - Reject or edit anything unsupported; do not merge merely to meet the publishing target.
+
+          ### Automation notes
+          ${NOTES}
+
+          **Publishing safeguard:** merge only after approval. A generated article is not automatically considered fact-checked.
+          EOF
+          gh pr create --repo "${GITHUB_REPOSITORY}" --base main --head "${BRANCH}" --title "Editorial review: ${TITLE}" --body-file /tmp/pr-body.md
